@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-mangaka-data
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mangakadataontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-mangaka-data")
+  (:iri-base "https://itonami.cloud/ns/mangaka-data-ontology#")
+
+  (class :mangaka-data-ontology/MangakaCharacter
+    (:extends [:kotoba/Resource])
+    (:implements [:mangaka-data-ontology/DomainGovernedArtifact])
+    (:primary-key :mangaka-data-ontology/entityId)
+    (:required [:mangaka-data-ontology/entityId :mangaka-data-ontology/characterName :mangaka-data-ontology/characterRole :mangaka-data-ontology/designSpecPath :mangaka-data-ontology/arcSummary :mangaka-data-ontology/hasReferenceArt :mangaka-data-ontology/lastModified])
+    (:invariant "For all MangakaShotlist records linked to MangakaEpisode, every character name appearing in the shotlist must resolve to an existing Mangaka")
+    (:meaning "Ensures that every character referenced in a shotlist has a corresponding character-design-spec entry."))
+
+  (class :mangaka-data-ontology/MangakaEpisode
+    (:extends [:kotoba/Resource])
+    (:implements [:mangaka-data-ontology/DomainGovernedArtifact])
+    (:primary-key :mangaka-data-ontology/entityId)
+    (:required [:mangaka-data-ontology/entityId :mangaka-data-ontology/episodeNumber :mangaka-data-ontology/episodeTitle :mangaka-data-ontology/scriptPath :mangaka-data-ontology/shotlistPath :mangaka-data-ontology/shotlistV2Path :mangaka-data-ontology/isDraft])
+    (:invariant "For every MangakaEpisode, there must exist at least one MangakaTranslation linked via shotlist with targetLanguage in the set {en, ja, ar, d")
+    (:meaning "Guarantees that each episode has at least one translation in the primary language set."))
+
+  (class :mangaka-data-ontology/MangakaShotlist
+    (:extends [:kotoba/Resource])
+    (:implements [:mangaka-data-ontology/DomainGovernedArtifact])
+    (:primary-key :mangaka-data-ontology/entityId)
+    (:required [:mangaka-data-ontology/entityId :mangaka-data-ontology/languageCode :mangaka-data-ontology/formatType :mangaka-data-ontology/versionTag :mangaka-data-ontology/filePath :mangaka-data-ontology/panelCount :mangaka-data-ontology/isAnnexed])
+    (:invariant "For every MangakaStyleProfile where isActive is true, the registryPath must point to an existing file and the styleName must appear as a key")
+    (:meaning "Enforces that all active style profiles are registered in the canonical style-registry.edn."))
+
+  (class :mangaka-data-ontology/MangakaStyleProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:mangaka-data-ontology/DomainGovernedArtifact])
+    (:primary-key :mangaka-data-ontology/entityId)
+    (:required [:mangaka-data-ontology/entityId :mangaka-data-ontology/styleName :mangaka-data-ontology/styleCategory :mangaka-data-ontology/registryPath :mangaka-data-ontology/isActive :mangaka-data-ontology/appliedEpisodeCount])
+    (:invariant "For every MangakaShotlist where isAnnexed is true, the filePath must not resolve to a file with inline content in the git tree; it must be a")
+    (:meaning "Validates that binary assets are properly tracked via git-annex rather than stored inline."))
+
+  (class :mangaka-data-ontology/MangakaTranslation
+    (:extends [:kotoba/Resource])
+    (:implements [:mangaka-data-ontology/DomainGovernedArtifact])
+    (:primary-key :mangaka-data-ontology/entityId)
+    (:required [:mangaka-data-ontology/entityId :mangaka-data-ontology/targetLanguage :mangaka-data-ontology/translationPath :mangaka-data-ontology/translatorName :mangaka-data-ontology/isMachineTranslated :mangaka-data-ontology/reviewStatus :mangaka-data-ontology/lastReviewed])
+    (:invariant "For every MangakaRecipeLedger record, the executionCount must be monotonically non-decreasing and the lastExecuted timestamp must never decr")
+    (:meaning "Ensures the recipe ledger is append-only and never modified in place."))
+
+  (class :mangaka-data-ontology/MangakaRecipeLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:mangaka-data-ontology/DomainGovernedArtifact])
+    (:primary-key :mangaka-data-ontology/entityId)
+    (:required [:mangaka-data-ontology/entityId :mangaka-data-ontology/recipeName :mangaka-data-ontology/recipeType :mangaka-data-ontology/ledgerPath :mangaka-data-ontology/executionCount :mangaka-data-ontology/lastExecuted])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only ledger of production recipes and generation steps used in the manga pipeline."))
+
+  (relation :mangaka-data-ontology/episodeContainsCharacter
+    (:from :mangaka-data-ontology/MangakaEpisode)
+    (:to :mangaka-data-ontology/MangakaCharacter)
+    (:foreign-key :mangaka-data-ontology/entityId))
+
+  (relation :mangaka-data-ontology/episodeHasShotlist
+    (:from :mangaka-data-ontology/MangakaEpisode)
+    (:to :mangaka-data-ontology/MangakaShotlist)
+    (:foreign-key :mangaka-data-ontology/entityId))
+
+  (relation :mangaka-data-ontology/shotlistHasTranslation
+    (:from :mangaka-data-ontology/MangakaShotlist)
+    (:to :mangaka-data-ontology/MangakaTranslation)
+    (:foreign-key :mangaka-data-ontology/entityId))
+
+  (relation :mangaka-data-ontology/characterUsesStyle
+    (:from :mangaka-data-ontology/MangakaCharacter)
+    (:to :mangaka-data-ontology/MangakaStyleProfile)
+    (:foreign-key :mangaka-data-ontology/entityId))
+
+  (relation :mangaka-data-ontology/recipeLedgerCoversEpisode
+    (:from :mangaka-data-ontology/MangakaRecipeLedger)
+    (:to :mangaka-data-ontology/MangakaEpisode)
+    (:foreign-key :mangaka-data-ontology/entityId))
+
+  (action :mangaka-data-ontology/register-character-ref
+    (:target :mangaka-data-ontology/MangakaCharacter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attach a new reference artwork file to an existing character record and mark it as annexed if binary."))
+
+  (action :mangaka-data-ontology/promote-episode-draft
+    (:target :mangaka-data-ontology/MangakaEpisode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition an episode from draft status to finalized, triggering shotlist validation checks."))
+
+  (action :mangaka-data-ontology/approve-translation
+    (:target :mangaka-data-ontology/MangakaTranslation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a translation edition as human-reviewed and approved for publication."))
+
+  (action :mangaka-data-ontology/activate-style-profile
+    (:target :mangaka-data-ontology/MangakaStyleProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set a style profile as active for new episode production, deactivating the previous active profile."))
+
+  (action :mangaka-data-ontology/log-recipe-execution
+    (:target :mangaka-data-ontology/MangakaRecipeLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a new execution record to the recipe ledger with timestamp and target episode reference."))
+
+)
