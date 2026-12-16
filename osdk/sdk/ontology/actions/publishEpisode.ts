@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logRecipeExecution {
+export namespace publishEpisode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,11 +35,17 @@ export namespace logRecipeExecution {
       nullable: false;
       type: 'string';
     };
-    executionCount: {
-      displayName: 'ExecutionCount';
+    episodeNumber: {
+      displayName: 'EpisodeNumber';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
+    };
+    episodeTitle: {
+      displayName: 'EpisodeTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,29 +59,41 @@ export namespace logRecipeExecution {
       nullable: false;
       type: 'string';
     };
-    lastExecuted: {
-      displayName: 'LastExecuted';
+    isPublished: {
+      displayName: 'IsPublished';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationDate: {
+      displayName: 'PublicationDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    ledgerPath: {
-      displayName: 'LedgerPath';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scriptPath: {
+      displayName: 'ScriptPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    recipeName: {
-      displayName: 'RecipeName';
+    shotlistCount: {
+      displayName: 'ShotlistCount';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    recipeType: {
-      displayName: 'RecipeType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +110,36 @@ export namespace logRecipeExecution {
   };
 
   /**
-   * Append a new execution record to the recipe ledger with timestamp and target episode reference.
+   * Mark an episode as published and set the publication date, triggering downstream translation edition review.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly episodeNumber: ActionParam.PrimitiveType<'integer'>;
+
+    readonly episodeTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastExecuted?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly ledgerPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recipeName: ActionParam.PrimitiveType<'string'>;
+    readonly publicationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly recipeType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scriptPath: ActionParam.PrimitiveType<'string'>;
+
+    readonly shotlistCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +149,72 @@ export namespace logRecipeExecution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append a new execution record to the recipe ledger with timestamp and target episode reference.
+     * Mark an episode as published and set the publication date, triggering downstream translation edition review.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logRecipeExecution.Params,
+      args: publishEpisode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logRecipeExecution.Params>,
+      args: ReadonlyArray<publishEpisode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Append a new execution record to the recipe ledger with timestamp and target episode reference.
+ * Mark an episode as published and set the publication date, triggering downstream translation edition review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} [executionCount]
+ * @param {ActionParam.PrimitiveType<"integer">} episodeNumber
+ * @param {ActionParam.PrimitiveType<"string">} episodeTitle
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastExecuted]
- * @param {ActionParam.PrimitiveType<"string">} ledgerPath
- * @param {ActionParam.PrimitiveType<"string">} recipeName
- * @param {ActionParam.PrimitiveType<"string">} recipeType
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publicationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scriptPath
+ * @param {ActionParam.PrimitiveType<"integer">} [shotlistCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logRecipeExecution extends ActionDefinition<logRecipeExecution.Signatures> {
+export interface publishEpisode extends ActionDefinition<publishEpisode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logRecipeExecution';
-    description: 'Append a new execution record to the recipe ledger with timestamp and target episode reference.';
-    displayName: 'Log Recipe Execution';
+    apiName: 'publishEpisode';
+    description: 'Mark an episode as published and set the publication date, triggering downstream translation edition review.';
+    displayName: 'Publish Episode';
     modifiedEntities: {
-      MangakaRecipeLedger: {
+      MangaEpisode: {
         created: true;
         modified: false;
       };
     };
-    parameters: logRecipeExecution.ParamsDefinition;
-    rid: 'ri.action.log-recipe-execution';
+    parameters: publishEpisode.ParamsDefinition;
+    rid: 'ri.action.publish-episode';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-recipe-execution';
+    unsanitizedApiName: 'publish-episode';
 
-    signatures: logRecipeExecution.Signatures;
+    signatures: publishEpisode.Signatures;
   };
-  apiName: 'logRecipeExecution';
+  apiName: 'publishEpisode';
   type: 'action';
-  unsanitizedApiName: 'log-recipe-execution';
+  unsanitizedApiName: 'publish-episode';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logRecipeExecution: logRecipeExecution = {
-  apiName: 'logRecipeExecution',
+export const publishEpisode: publishEpisode = {
+  apiName: 'publishEpisode',
   type: 'action',
-  unsanitizedApiName: 'log-recipe-execution',
+  unsanitizedApiName: 'publish-episode',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,0 +1,402 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-mangaka-data
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.mangakadataontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-mangaka-data")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 65)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1787)
+    (:md/sha256 "f78d89c77f492fd155b28ddc44e0bf743a8c05aef202fb0b9b8634db10023507"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 12210)
+    (:md/sha256 "b6ff8aba77a38e63c05a423671235fe0a645e8babb2d937ab877db30ff6f8290"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "ghosthacker/ASSETS-DATALAD.md")
+    (:md/role :doc)
+    (:md/bytes 2023)
+    (:md/sha256 "0f479ae4d902a7010f552c678404b259632e23f3ee1b2997f733e410f3353eca"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "ghosthacker/SERIES-BIBLE.md")
+    (:md/role :doc)
+    (:md/bytes 12908)
+    (:md/sha256 "e591775d71b3fbb8d3f0c06d9225c7af21342a4fc28dcffa1bf03c6728efcfe0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "ghosthacker/episode-01.md")
+    (:md/role :doc)
+    (:md/bytes 7639)
+    (:md/sha256 "bcdaac49b6f6cce90b5d1becadd28e985111b5e867e848fca4c05570514eca2c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "ghosthacker/episodes/episode-01.ar.md")
+    (:md/role :doc)
+    (:md/bytes 10151)
+    (:md/sha256 "94e42e9cd409aa1596aa78d94bb337f84cda4217db2ee3c874381ff428d60be2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "ghosthacker/episodes/episode-01.en.md")
+    (:md/role :doc)
+    (:md/bytes 7988)
+    (:md/sha256 "7a7ff88e4cf6326a693a8e7eb4ad9cf6a33bb45f9a1278c6e03a4be74dd50117"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "ghosthacker/episodes/episode-01.es.md")
+    (:md/role :doc)
+    (:md/bytes 8091)
+    (:md/sha256 "b6fb290b1f670d915cc896e5dd80f70a5cbb41fab62653b81ea16f1c01919898"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "ghosthacker/episodes/episode-01.hi.md")
+    (:md/role :doc)
+    (:md/bytes 15077)
+    (:md/sha256 "bc35c1baa4ee2e222ea437e64936ed17b3c5cae93f0754b1e005592aa8c82d37"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "ghosthacker/episodes/episode-02.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17492)
+    (:md/sha256 "2fd6d1d06788c8ddf44d213ecff721f6c565fcf3a45f2da2a13db7a6385e9345"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "ghosthacker/episodes/episode-02.en.md")
+    (:md/role :doc)
+    (:md/bytes 14038)
+    (:md/sha256 "0187da9b1b68261e3b7e1e346554856e917a7de7fa1d70e34f3f63fb0767de8e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "ghosthacker/episodes/episode-02.es.md")
+    (:md/role :doc)
+    (:md/bytes 14342)
+    (:md/sha256 "3ded34120028c6cb1b93ad716e8e873d4d125c5c2719ed91ebbb6c022fe35dd0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "ghosthacker/episodes/episode-02.hi.md")
+    (:md/role :doc)
+    (:md/bytes 22961)
+    (:md/sha256 "64536335e79007a444eb76212f2677c0f3d5465ac13dca0447231d610942f223"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "ghosthacker/episodes/episode-02.md")
+    (:md/role :doc)
+    (:md/bytes 15152)
+    (:md/sha256 "8f9536445d8b4f6e981034f937d5a2d489cb5a8c1da837af9c585c9f1403bcc4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "ghosthacker/episodes/episode-03.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17578)
+    (:md/sha256 "5ffd549c5ffef03529a0dde950418a1b68bb6b4e73d3be6426446acf882c1ae0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "ghosthacker/episodes/episode-03.en.md")
+    (:md/role :doc)
+    (:md/bytes 14229)
+    (:md/sha256 "31bf7d915eba7948c5d981be0663b65e0fb5ec377b065e75fdcdc26bff494cea"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "ghosthacker/episodes/episode-03.es.md")
+    (:md/role :doc)
+    (:md/bytes 15627)
+    (:md/sha256 "1cc6d7db17142b063236dd8932718d5a99cb91b0fbb549f7776270294ef6e7f0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "ghosthacker/episodes/episode-03.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23060)
+    (:md/sha256 "b717edd2f5c12953126876d9215c660fe5f7ba0f0b2dade332171efd575efc0b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "ghosthacker/episodes/episode-03.md")
+    (:md/role :doc)
+    (:md/bytes 15920)
+    (:md/sha256 "47a09359f02a3f108908ed4dd8217467098ba6dcbe09fde1d4cb7e41f00c3464"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "ghosthacker/episodes/episode-04.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17408)
+    (:md/sha256 "7481d325bae4213876d6082a90812d5b1dc281f33217d2bc50911c225f83c9d3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "ghosthacker/episodes/episode-04.en.md")
+    (:md/role :doc)
+    (:md/bytes 16528)
+    (:md/sha256 "4fb103a79d9df15530fca45d638561797378196c4ee32a1e9669a6ef18f95698"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "ghosthacker/episodes/episode-04.es.md")
+    (:md/role :doc)
+    (:md/bytes 17993)
+    (:md/sha256 "17ee4dd013d0608b9a3ed5db4fc4e03f0d33dbb83c25589f53af77b02c7c66fd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "ghosthacker/episodes/episode-04.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23349)
+    (:md/sha256 "b32ffd650174937576e649e9856a8d7430b606458c1da95e6925c88a6347c024"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "ghosthacker/episodes/episode-04.md")
+    (:md/role :doc)
+    (:md/bytes 18735)
+    (:md/sha256 "6f8aafe9eebe5a99deb0161d22327d71ea9f86127e7680e4e10a78d1f2509e98"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "ghosthacker/episodes/episode-05.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17291)
+    (:md/sha256 "bc77a1ceba7bc6d7e42a053f53566ef3d9dbff8779b679490999263686c0a94b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-26
+    (:md/path "ghosthacker/episodes/episode-05.en.md")
+    (:md/role :doc)
+    (:md/bytes 14971)
+    (:md/sha256 "6f4ea0a00bcc4c0d1605934d4e8f199a3f9f056493a7e801d206b4d465860258"))
+
+  (instance :gov/DocumentationArtifact :md/doc-27
+    (:md/path "ghosthacker/episodes/episode-05.es.md")
+    (:md/role :doc)
+    (:md/bytes 16286)
+    (:md/sha256 "4eca1d9872a0581116b94e5b3cfe04f87b3a47692fb824b6dff5ed9e387eb473"))
+
+  (instance :gov/DocumentationArtifact :md/doc-28
+    (:md/path "ghosthacker/episodes/episode-05.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23195)
+    (:md/sha256 "7abf1c92c4c6da505035048c172707f669bd735e5a8363dabcf20c0c457e8558"))
+
+  (instance :gov/DocumentationArtifact :md/doc-29
+    (:md/path "ghosthacker/episodes/episode-05.md")
+    (:md/role :doc)
+    (:md/bytes 16196)
+    (:md/sha256 "24b418438d5d6fd6c0a92b4f5d1d3ac21810a359263a82a311c2de8fe062f022"))
+
+  (instance :gov/DocumentationArtifact :md/doc-30
+    (:md/path "ghosthacker/episodes/episode-06.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17275)
+    (:md/sha256 "31815b7805cd790c42611417b02a330eca99b4b0524ca42d16867dcdebc857d7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-31
+    (:md/path "ghosthacker/episodes/episode-06.en.md")
+    (:md/role :doc)
+    (:md/bytes 15351)
+    (:md/sha256 "72093bd991697a0e3f88580bf282cdb909a73bc996d979199928543551b641fb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-32
+    (:md/path "ghosthacker/episodes/episode-06.es.md")
+    (:md/role :doc)
+    (:md/bytes 15853)
+    (:md/sha256 "8ea4979b5d98f41acb4abb6491bb12f255eeae0f084f75582fe8d0b61676d2c3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-33
+    (:md/path "ghosthacker/episodes/episode-06.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23052)
+    (:md/sha256 "b8624915639b932da9a491949f768b2edc771fc1d6e88ae26cb788c452104873"))
+
+  (instance :gov/DocumentationArtifact :md/doc-34
+    (:md/path "ghosthacker/episodes/episode-06.md")
+    (:md/role :doc)
+    (:md/bytes 16171)
+    (:md/sha256 "92bb7a18eeee76b820c06987facfc9e4800d05bf63b2b77f1695f8b6e7e11678"))
+
+  (instance :gov/DocumentationArtifact :md/doc-35
+    (:md/path "ghosthacker/episodes/episode-07.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17584)
+    (:md/sha256 "c45309610226387e85a3ca2342209166bb422fbd37e980b0965acd81f70bb8e1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-36
+    (:md/path "ghosthacker/episodes/episode-07.en.md")
+    (:md/role :doc)
+    (:md/bytes 15749)
+    (:md/sha256 "bf67f92038bbea87bb73949b1226b79958715ad0ae1a62b550f92409c6e6a139"))
+
+  (instance :gov/DocumentationArtifact :md/doc-37
+    (:md/path "ghosthacker/episodes/episode-07.es.md")
+    (:md/role :doc)
+    (:md/bytes 18061)
+    (:md/sha256 "7bede98974a91068c06ab020a7bb035eab94e3d67b55c0d647d957f89d68087d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-38
+    (:md/path "ghosthacker/episodes/episode-07.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23185)
+    (:md/sha256 "a90d959ed99e4f038d754c3c6ad8f09203acb5ba02c506b0289a20d5374cb725"))
+
+  (instance :gov/DocumentationArtifact :md/doc-39
+    (:md/path "ghosthacker/episodes/episode-07.md")
+    (:md/role :doc)
+    (:md/bytes 17687)
+    (:md/sha256 "d900a67f81a4018b438c5cc97740a9808a97f4af1ebcc928f684a41fd161f279"))
+
+  (instance :gov/DocumentationArtifact :md/doc-40
+    (:md/path "ghosthacker/episodes/episode-08.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17379)
+    (:md/sha256 "48ed53abac07973d89b74fc5097d68c317111a8e650ecc5ac66fbd1db11337b6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-41
+    (:md/path "ghosthacker/episodes/episode-08.en.md")
+    (:md/role :doc)
+    (:md/bytes 14949)
+    (:md/sha256 "d8fd9ecf0909d2167316820654181ceaac4fce490db7218c3af65e4222b545d9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-42
+    (:md/path "ghosthacker/episodes/episode-08.es.md")
+    (:md/role :doc)
+    (:md/bytes 16075)
+    (:md/sha256 "f73218d658074772e5426e1beb70e4a224017db6ca5983c103586f504dd963ab"))
+
+  (instance :gov/DocumentationArtifact :md/doc-43
+    (:md/path "ghosthacker/episodes/episode-08.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23524)
+    (:md/sha256 "cdbeb74d8ba137162b2e622c5e584f0a9944ed01bf34ba4042e77e344888b59f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-44
+    (:md/path "ghosthacker/episodes/episode-08.md")
+    (:md/role :doc)
+    (:md/bytes 16704)
+    (:md/sha256 "24a93a0063c8f0c596b2acdd70f17a6cc5bbdba1612fa06af2f305a18ba30a31"))
+
+  (instance :gov/DocumentationArtifact :md/doc-45
+    (:md/path "ghosthacker/episodes/episode-09.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17284)
+    (:md/sha256 "f83761e8879d0f6421b047a552d891666ad23e948485b45b2c69db57bc66212f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-46
+    (:md/path "ghosthacker/episodes/episode-09.en.md")
+    (:md/role :doc)
+    (:md/bytes 17106)
+    (:md/sha256 "ff3c944c938a3c2ac5a90e7f087249aa3ee1fe40e88e89026927ab55ff42e872"))
+
+  (instance :gov/DocumentationArtifact :md/doc-47
+    (:md/path "ghosthacker/episodes/episode-09.es.md")
+    (:md/role :doc)
+    (:md/bytes 18591)
+    (:md/sha256 "e28362df891e4e7afb9d4d98da098ca8e30ce42c4c171a7292106c4fd9714571"))
+
+  (instance :gov/DocumentationArtifact :md/doc-48
+    (:md/path "ghosthacker/episodes/episode-09.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23199)
+    (:md/sha256 "1f79b5ad961919f957a1dc0846913185a504b285b05e71a766de872123cd2823"))
+
+  (instance :gov/DocumentationArtifact :md/doc-49
+    (:md/path "ghosthacker/episodes/episode-09.md")
+    (:md/role :doc)
+    (:md/bytes 19049)
+    (:md/sha256 "ab9be70cbb1ad810353fde1abf2e73ad9d44699415d4101420dfce2ca538e9a5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-50
+    (:md/path "ghosthacker/episodes/episode-10.ar.md")
+    (:md/role :doc)
+    (:md/bytes 17339)
+    (:md/sha256 "0fb6eb724feab930e58c7920beb1a3a892722f31cc7b41469133a3cf120ac759"))
+
+  (instance :gov/DocumentationArtifact :md/doc-51
+    (:md/path "ghosthacker/episodes/episode-10.en.md")
+    (:md/role :doc)
+    (:md/bytes 14779)
+    (:md/sha256 "2cb13318622d86ce3a7a8d2af2526cce39b8536279224bafb3f780b08433e1c1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-52
+    (:md/path "ghosthacker/episodes/episode-10.es.md")
+    (:md/role :doc)
+    (:md/bytes 16469)
+    (:md/sha256 "03353be9ccacd58ed519fd877106ff03a59c013d3ec25d1e7531927ab9d1f664"))
+
+  (instance :gov/DocumentationArtifact :md/doc-53
+    (:md/path "ghosthacker/episodes/episode-10.hi.md")
+    (:md/role :doc)
+    (:md/bytes 23311)
+    (:md/sha256 "e741af54b84a36ce347776f481bd96fd6f5530961517a6ad68fe3bb509d5db5d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-54
+    (:md/path "ghosthacker/episodes/episode-10.md")
+    (:md/role :doc)
+    (:md/bytes 16334)
+    (:md/sha256 "e40bf3163410ae53c9ae3ad400ebfc42bd607ef9b8de77cfa9712d89fb36f09b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-55
+    (:md/path "ghosthacker/episodes/episode-11.ar.md")
+    (:md/role :doc)
+    (:md/bytes 21599)
+    (:md/sha256 "a5fb44e8876c580ffd3975e2964828d97a832bd3fa36fb1e58ce4dd127811a0c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-56
+    (:md/path "ghosthacker/episodes/episode-11.en.md")
+    (:md/role :doc)
+    (:md/bytes 15094)
+    (:md/sha256 "ba16d439f3aae1d35f207cfcc56784b24e203bfaa81b1b92d40e16f4ed9fee28"))
+
+  (instance :gov/DocumentationArtifact :md/doc-57
+    (:md/path "ghosthacker/episodes/episode-11.es.md")
+    (:md/role :doc)
+    (:md/bytes 16336)
+    (:md/sha256 "4a032fd617218ce158e3139dece1d513d695c0d605b8e0387d95fdb6b8943f1a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-58
+    (:md/path "ghosthacker/episodes/episode-11.hi.md")
+    (:md/role :doc)
+    (:md/bytes 33773)
+    (:md/sha256 "949b2689f31699adb89b03c40b369ec920afc60ae8679048198e4e86dd0e8b3a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-59
+    (:md/path "ghosthacker/episodes/episode-11.md")
+    (:md/role :doc)
+    (:md/bytes 18652)
+    (:md/sha256 "cb8b02bad22fb7fdf9bd7cb30675c19dbf2ae75fc76f9f9342f2c90e50973bb9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-60
+    (:md/path "ghosthacker/episodes/episode-12.ar.md")
+    (:md/role :doc)
+    (:md/bytes 21320)
+    (:md/sha256 "dd452eec37ac9b718bce42a32e80ede6016c4381d02a63ddac6140b3a351c70f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-61
+    (:md/path "ghosthacker/episodes/episode-12.en.md")
+    (:md/role :doc)
+    (:md/bytes 14505)
+    (:md/sha256 "3761d08b00ead7990cb57a0edb7449497cfd7c87d7338e028deea9db72ae3182"))
+
+  (instance :gov/DocumentationArtifact :md/doc-62
+    (:md/path "ghosthacker/episodes/episode-12.es.md")
+    (:md/role :doc)
+    (:md/bytes 16208)
+    (:md/sha256 "cf34e6ca505c97b2fd15078b8ff32631febdb12907ba93cbfcaaf854dbcbd517"))
+
+  (instance :gov/DocumentationArtifact :md/doc-63
+    (:md/path "ghosthacker/episodes/episode-12.hi.md")
+    (:md/role :doc)
+    (:md/bytes 30930)
+    (:md/sha256 "716ce28b6921019e9b9e2b9cf9c6dab3d59a654233c4c695d5b9895ae207743e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-64
+    (:md/path "ghosthacker/episodes/episode-12.md")
+    (:md/role :doc)
+    (:md/bytes 16058)
+    (:md/sha256 "2432f61c04abf22e7b2ad4e37e3d300471d04ab3542ed7df17451f57b8cabb60"))
+
+  (instance :gov/DocumentationArtifact :md/doc-65
+    (:md/path "osamu/README.md")
+    (:md/role :readme)
+    (:md/bytes 27724)
+    (:md/sha256 "199aa39eba4046834bc202bfd860098cb3cc0521e8a5f0c9fef274d1987526f4"))
+
+)

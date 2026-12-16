@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MangakaShotlist } from './MangakaShotlist.js';
+import type { ShotlistEntry } from './ShotlistEntry.js';
+import type { MangaCharacter } from './MangaCharacter.js';
+import type { StyleProfile } from './StyleProfile.js';
+import type { TranslationEdition } from './TranslationEdition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +18,39 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MangakaTranslation {
+export namespace MangaEpisode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'episodeNumber'
+    | 'episodeTitle'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMachineTranslated'
-    | 'lastReviewed'
-    | 'reviewStatus'
-    | 'targetLanguage'
-    | 'translationPath'
-    | 'translatorName'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'publicationDate'
+    | 'repositoryAnchorId'
+    | 'scriptPath'
+    | 'shotlistCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceShotlist: $SingleLinkAccessor<MangakaShotlist>;
+    readonly character: $SingleLinkAccessor<MangaCharacter>;
+    readonly shotlistEntries: ShotlistEntry.ObjectSet;
+    readonly styleProfiles: StyleProfile.ObjectSet;
+    readonly translationEditions: TranslationEdition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +72,18 @@ export namespace MangakaTranslation {
     /**
      *   property status: active
      *
+     *   display name: 'EpisodeNumber'
+     */
+    readonly episodeNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EpisodeTitle'
+     */
+    readonly episodeTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +96,39 @@ export namespace MangakaTranslation {
     /**
      *   property status: active
      *
-     *   display name: 'IsMachineTranslated'
+     *   display name: 'IsPublished'
      */
-    readonly isMachineTranslated: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewed: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'PublicationDate'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly publicationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetLanguage'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetLanguage: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TranslationPath'
+     *   display name: 'ScriptPath'
      */
-    readonly translationPath: $PropType['string'] | undefined;
+    readonly scriptPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TranslatorName'
+     *   display name: 'ShotlistCount'
      */
-    readonly translatorName: $PropType['string'] | undefined;
+    readonly shotlistCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +144,35 @@ export namespace MangakaTranslation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MangakaTranslation, MangakaTranslation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<MangaEpisode, MangaEpisode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaTranslation.Props = keyof MangakaTranslation.Props,
-  > = $Osdk.Instance<MangakaTranslation, OPTIONS, K>;
+    K extends keyof MangaEpisode.Props = keyof MangaEpisode.Props,
+  > = $Osdk.Instance<MangaEpisode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaTranslation.Props = keyof MangakaTranslation.Props,
+    K extends keyof MangaEpisode.Props = keyof MangaEpisode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MangakaTranslation extends $ObjectTypeDefinition {
+export interface MangaEpisode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MangakaTranslation';
+  apiName: 'MangaEpisode';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MangakaTranslation.ObjectSet;
-    props: MangakaTranslation.Props;
-    linksType: MangakaTranslation.Links;
-    strictProps: MangakaTranslation.StrictProps;
+    objectSet: MangaEpisode.ObjectSet;
+    props: MangaEpisode.Props;
+    linksType: MangaEpisode.Links;
+    strictProps: MangaEpisode.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'MangakaTranslation';
-    description: 'A localized translation edition of an episode, tracked as a language-specific variant.';
-    displayName: 'Translation Edition';
+    apiName: 'MangaEpisode';
+    description: 'A single episode of the ghosthacker manga series, containing script, shotlist, and multilingual edition metadata.';
+    displayName: 'Manga Episode';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +180,27 @@ export interface MangakaTranslation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceShotlist: $ObjectMetadata.Link<MangakaShotlist, false>;
+      character: $ObjectMetadata.Link<MangaCharacter, false>;
+      shotlistEntries: $ObjectMetadata.Link<ShotlistEntry, true>;
+      styleProfiles: $ObjectMetadata.Link<StyleProfile, true>;
+      translationEditions: $ObjectMetadata.Link<TranslationEdition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +222,18 @@ export interface MangakaTranslation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EpisodeNumber'
+       */
+      episodeNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EpisodeTitle'
+       */
+      episodeTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +246,39 @@ export interface MangakaTranslation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMachineTranslated'
+       *   display name: 'IsPublished'
        */
-      isMachineTranslated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewed'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewed: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'PublicationDate'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetLanguage'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TranslationPath'
+       *   display name: 'ScriptPath'
        */
-      translationPath: $PropertyDef<'string', 'nullable', 'single'>;
+      scriptPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TranslatorName'
+       *   display name: 'ShotlistCount'
        */
-      translatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      shotlistCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,7 +292,7 @@ export interface MangakaTranslation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MangakaTranslation';
+    rid: 'ri.MangaEpisode';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -252,13 +300,13 @@ export interface MangakaTranslation extends $ObjectTypeDefinition {
   };
 }
 
-export const MangakaTranslation = {
+export const MangaEpisode = {
   type: 'object',
-  apiName: 'MangakaTranslation',
+  apiName: 'MangaEpisode',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MangakaTranslation',
+    rid: 'ri.MangaEpisode',
   },
-} satisfies MangakaTranslation & { internalDoNotUseMetadata: { rid: string } } as MangakaTranslation;
+} satisfies MangaEpisode & { internalDoNotUseMetadata: { rid: string } } as MangaEpisode;

@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveTranslation {
+export namespace approveTranslationEdition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    editionDate: {
+      displayName: 'EditionDate';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,40 +53,40 @@ export namespace approveTranslation {
       nullable: false;
       type: 'string';
     };
-    isMachineTranslated: {
-      displayName: 'IsMachineTranslated';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastReviewed: {
-      displayName: 'LastReviewed';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    reviewStatus: {
-      displayName: 'ReviewStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    targetLanguage: {
-      displayName: 'TargetLanguage';
+    languageCode: {
+      displayName: 'LanguageCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    translationPath: {
-      displayName: 'TranslationPath';
+    languageName: {
+      displayName: 'LanguageName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    translatorName: {
-      displayName: 'TranslatorName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    translationStatus: {
+      displayName: 'TranslationStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    translatorNotes: {
+      displayName: 'TranslatorNotes';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +104,14 @@ export namespace approveTranslation {
   };
 
   /**
-   * Mark a translation edition as human-reviewed and approved for publication.
+   * Advance a translation edition from review status to approved, enabling publication in the target language.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly editionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +121,17 @@ export namespace approveTranslation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMachineTranslated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly languageCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastReviewed?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly languageName: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetLanguage: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly translationPath: ActionParam.PrimitiveType<'string'>;
+    readonly translationStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly translatorName: ActionParam.PrimitiveType<'string'>;
+    readonly translatorNotes?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace approveTranslation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a translation edition as human-reviewed and approved for publication.
+     * Advance a translation edition from review status to approved, enabling publication in the target language.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveTranslation.Params,
+      args: approveTranslationEdition.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveTranslation.Params>,
+      args: ReadonlyArray<approveTranslationEdition.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a translation edition as human-reviewed and approved for publication.
+ * Advance a translation edition from review status to approved, enabling publication in the target language.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [editionDate]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMachineTranslated]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewed]
- * @param {ActionParam.PrimitiveType<"string">} [reviewStatus]
- * @param {ActionParam.PrimitiveType<"string">} targetLanguage
- * @param {ActionParam.PrimitiveType<"string">} translationPath
- * @param {ActionParam.PrimitiveType<"string">} translatorName
+ * @param {ActionParam.PrimitiveType<"string">} languageCode
+ * @param {ActionParam.PrimitiveType<"string">} languageName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} translationStatus
+ * @param {ActionParam.PrimitiveType<"string">} [translatorNotes]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveTranslation extends ActionDefinition<approveTranslation.Signatures> {
+export interface approveTranslationEdition extends ActionDefinition<approveTranslationEdition.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveTranslation';
-    description: 'Mark a translation edition as human-reviewed and approved for publication.';
-    displayName: 'Approve Translation';
+    apiName: 'approveTranslationEdition';
+    description: 'Advance a translation edition from review status to approved, enabling publication in the target language.';
+    displayName: 'Approve Translation Edition';
     modifiedEntities: {
-      MangakaTranslation: {
+      TranslationEdition: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveTranslation.ParamsDefinition;
-    rid: 'ri.action.approve-translation';
+    parameters: approveTranslationEdition.ParamsDefinition;
+    rid: 'ri.action.approve-translation-edition';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-translation';
+    unsanitizedApiName: 'approve-translation-edition';
 
-    signatures: approveTranslation.Signatures;
+    signatures: approveTranslationEdition.Signatures;
   };
-  apiName: 'approveTranslation';
+  apiName: 'approveTranslationEdition';
   type: 'action';
-  unsanitizedApiName: 'approve-translation';
+  unsanitizedApiName: 'approve-translation-edition';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveTranslation: approveTranslation = {
-  apiName: 'approveTranslation',
+export const approveTranslationEdition: approveTranslationEdition = {
+  apiName: 'approveTranslationEdition',
   type: 'action',
-  unsanitizedApiName: 'approve-translation',
+  unsanitizedApiName: 'approve-translation-edition',
   osdkMetadata: $osdkMetadata,
 };

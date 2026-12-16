@@ -1,9 +1,9 @@
 export {
-  activateStyleProfile,
-  approveTranslation,
-  logRecipeExecution,
-  promoteEpisodeDraft,
-  registerCharacterRef,
+  approveTranslationEdition,
+  archiveStyleProfile,
+  finalizeShotlistVersion,
+  publishEpisode,
+  registerMangaCharacter,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,12 +11,14 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  MangakaCharacter,
-  MangakaEpisode,
-  MangakaRecipeLedger,
-  MangakaShotlist,
-  MangakaStyleProfile,
-  MangakaTranslation,
+  CharacterRelation,
+  RepositoryAnchor,
+  MangaCharacter,
+  MangaEpisode,
+  SekaiShushuDomain,
+  ShotlistEntry,
+  StyleProfile,
+  TranslationEdition,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
