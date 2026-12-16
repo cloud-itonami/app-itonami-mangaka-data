@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MangakaCharacter } from './MangakaCharacter.js';
-import type { MangakaShotlist } from './MangakaShotlist.js';
-import type { MangakaRecipeLedger } from './MangakaRecipeLedger.js';
+import type { MangaCharacter } from './MangaCharacter.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,35 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MangakaEpisode {
+export namespace CharacterRelation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'episodeNumber'
-    | 'episodeTitle'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDraft'
-    | 'scriptPath'
-    | 'shotlistPath'
-    | 'shotlistV2Path'
+    | 'isRecurring'
+    | 'lastModified'
+    | 'ontologyVerificationState'
+    | 'relationDescription'
+    | 'relationStrength'
+    | 'relationType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly featuredCharacters: MangakaCharacter.ObjectSet;
-    readonly shotlists: MangakaShotlist.ObjectSet;
-    readonly sourceRecipes: $SingleLinkAccessor<MangakaRecipeLedger>;
+    readonly sourceCharacter: $SingleLinkAccessor<MangaCharacter>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,18 +65,6 @@ export namespace MangakaEpisode {
     /**
      *   property status: active
      *
-     *   display name: 'EpisodeNumber'
-     */
-    readonly episodeNumber: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EpisodeTitle'
-     */
-    readonly episodeTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,27 +77,45 @@ export namespace MangakaEpisode {
     /**
      *   property status: active
      *
-     *   display name: 'IsDraft'
+     *   display name: 'IsRecurring'
      */
-    readonly isDraft: $PropType['boolean'] | undefined;
+    readonly isRecurring: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScriptPath'
+     *   display name: 'LastModified'
      */
-    readonly scriptPath: $PropType['string'] | undefined;
+    readonly lastModified: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShotlistPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shotlistPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShotlistV2Path'
+     *   display name: 'RelationDescription'
      */
-    readonly shotlistV2Path: $PropType['string'] | undefined;
+    readonly relationDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelationStrength'
+     */
+    readonly relationStrength: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelationType'
+     */
+    readonly relationType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +131,35 @@ export namespace MangakaEpisode {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MangakaEpisode, MangakaEpisode.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CharacterRelation, CharacterRelation.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaEpisode.Props = keyof MangakaEpisode.Props,
-  > = $Osdk.Instance<MangakaEpisode, OPTIONS, K>;
+    K extends keyof CharacterRelation.Props = keyof CharacterRelation.Props,
+  > = $Osdk.Instance<CharacterRelation, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaEpisode.Props = keyof MangakaEpisode.Props,
+    K extends keyof CharacterRelation.Props = keyof CharacterRelation.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MangakaEpisode extends $ObjectTypeDefinition {
+export interface CharacterRelation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MangakaEpisode';
+  apiName: 'CharacterRelation';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MangakaEpisode.ObjectSet;
-    props: MangakaEpisode.Props;
-    linksType: MangakaEpisode.Links;
-    strictProps: MangakaEpisode.StrictProps;
+    objectSet: CharacterRelation.ObjectSet;
+    props: CharacterRelation.Props;
+    linksType: CharacterRelation.Links;
+    strictProps: CharacterRelation.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'MangakaEpisode';
-    description: 'A single episode of the GhostHacker series, containing script, shotlist, and multilingual edition metadata.';
-    displayName: 'Manga Episode';
+    apiName: 'CharacterRelation';
+    description: 'A directed relationship between two manga characters, capturing narrative dynamics and interaction patterns.';
+    displayName: 'Character Relation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +167,24 @@ export interface MangakaEpisode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      featuredCharacters: $ObjectMetadata.Link<MangakaCharacter, true>;
-      shotlists: $ObjectMetadata.Link<MangakaShotlist, true>;
-      sourceRecipes: $ObjectMetadata.Link<MangakaRecipeLedger, false>;
+      sourceCharacter: $ObjectMetadata.Link<MangaCharacter, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,18 +206,6 @@ export interface MangakaEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EpisodeNumber'
-       */
-      episodeNumber: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EpisodeTitle'
-       */
-      episodeTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,27 +218,45 @@ export interface MangakaEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDraft'
+       *   display name: 'IsRecurring'
        */
-      isDraft: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScriptPath'
+       *   display name: 'LastModified'
        */
-      scriptPath: $PropertyDef<'string', 'nullable', 'single'>;
+      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShotlistPath'
+       *   display name: 'OntologyVerificationState'
        */
-      shotlistPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShotlistV2Path'
+       *   display name: 'RelationDescription'
        */
-      shotlistV2Path: $PropertyDef<'string', 'nullable', 'single'>;
+      relationDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelationStrength'
+       */
+      relationStrength: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelationType'
+       */
+      relationType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,7 +270,7 @@ export interface MangakaEpisode extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MangakaEpisode';
+    rid: 'ri.CharacterRelation';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -258,13 +278,13 @@ export interface MangakaEpisode extends $ObjectTypeDefinition {
   };
 }
 
-export const MangakaEpisode = {
+export const CharacterRelation = {
   type: 'object',
-  apiName: 'MangakaEpisode',
+  apiName: 'CharacterRelation',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MangakaEpisode',
+    rid: 'ri.CharacterRelation',
   },
-} satisfies MangakaEpisode & { internalDoNotUseMetadata: { rid: string } } as MangakaEpisode;
+} satisfies CharacterRelation & { internalDoNotUseMetadata: { rid: string } } as CharacterRelation;

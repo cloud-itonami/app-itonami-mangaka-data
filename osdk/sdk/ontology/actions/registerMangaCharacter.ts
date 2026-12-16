@@ -8,20 +8,44 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace activateStyleProfile {
+export namespace registerMangaCharacter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appliedEpisodeCount: {
-      displayName: 'AppliedEpisodeCount';
+    arcActive: {
+      displayName: 'ArcActive';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    characterName: {
+      displayName: 'CharacterName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    characterRole: {
+      displayName: 'CharacterRole';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    designSpecPath: {
+      displayName: 'DesignSpecPath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,28 +71,28 @@ export namespace activateStyleProfile {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    registryPath: {
-      displayName: 'RegistryPath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    styleCategory: {
-      displayName: 'StyleCategory';
+    referenceArtCount: {
+      displayName: 'ReferenceArtCount';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'integer';
     };
-    styleName: {
-      displayName: 'StyleName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +110,20 @@ export namespace activateStyleProfile {
   };
 
   /**
-   * Set a style profile as active for new episode production, deactivating the previous active profile.
+   * Create a new manga character record with design spec linkage and initial reference art count.
    */
   export interface Params {
-    readonly appliedEpisodeCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly arcActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly characterName: ActionParam.PrimitiveType<'string'>;
+
+    readonly characterRole: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly designSpecPath: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +133,13 @@ export namespace activateStyleProfile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly registryPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly styleCategory: ActionParam.PrimitiveType<'string'>;
+    readonly referenceArtCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly styleName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +149,72 @@ export namespace activateStyleProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set a style profile as active for new episode production, deactivating the previous active profile.
+     * Create a new manga character record with design spec linkage and initial reference art count.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: activateStyleProfile.Params,
+      args: registerMangaCharacter.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<activateStyleProfile.Params>,
+      args: ReadonlyArray<registerMangaCharacter.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Set a style profile as active for new episode production, deactivating the previous active profile.
+ * Create a new manga character record with design spec linkage and initial reference art count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [appliedEpisodeCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [arcActive]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} characterName
+ * @param {ActionParam.PrimitiveType<"string">} characterRole
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} designSpecPath
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} registryPath
- * @param {ActionParam.PrimitiveType<"string">} styleCategory
- * @param {ActionParam.PrimitiveType<"string">} styleName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [referenceArtCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface activateStyleProfile extends ActionDefinition<activateStyleProfile.Signatures> {
+export interface registerMangaCharacter extends ActionDefinition<registerMangaCharacter.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'activateStyleProfile';
-    description: 'Set a style profile as active for new episode production, deactivating the previous active profile.';
-    displayName: 'Activate Style Profile';
+    apiName: 'registerMangaCharacter';
+    description: 'Create a new manga character record with design spec linkage and initial reference art count.';
+    displayName: 'Register Manga Character';
     modifiedEntities: {
-      MangakaStyleProfile: {
+      MangaCharacter: {
         created: true;
         modified: false;
       };
     };
-    parameters: activateStyleProfile.ParamsDefinition;
-    rid: 'ri.action.activate-style-profile';
+    parameters: registerMangaCharacter.ParamsDefinition;
+    rid: 'ri.action.register-manga-character';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'activate-style-profile';
+    unsanitizedApiName: 'register-manga-character';
 
-    signatures: activateStyleProfile.Signatures;
+    signatures: registerMangaCharacter.Signatures;
   };
-  apiName: 'activateStyleProfile';
+  apiName: 'registerMangaCharacter';
   type: 'action';
-  unsanitizedApiName: 'activate-style-profile';
+  unsanitizedApiName: 'register-manga-character';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const activateStyleProfile: activateStyleProfile = {
-  apiName: 'activateStyleProfile',
+export const registerMangaCharacter: registerMangaCharacter = {
+  apiName: 'registerMangaCharacter',
   type: 'action',
-  unsanitizedApiName: 'activate-style-profile',
+  unsanitizedApiName: 'register-manga-character',
   osdkMetadata: $osdkMetadata,
 };

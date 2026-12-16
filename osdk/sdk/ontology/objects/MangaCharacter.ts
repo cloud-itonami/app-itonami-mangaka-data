@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MangakaCharacter } from './MangakaCharacter.js';
+import type { MangaEpisode } from './MangaEpisode.js';
+import type { CharacterRelation } from './CharacterRelation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +18,69 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MangakaStyleProfile {
+export namespace MangaCharacter {
   export type PropertyKeys =
-    | 'appliedEpisodeCount'
+    | 'arcActive'
+    | 'canonicalTargetId'
+    | 'characterName'
+    | 'characterRole'
     | 'createdAt'
+    | 'designSpecPath'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'registryPath'
-    | 'styleCategory'
-    | 'styleName'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'referenceArtCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly usedByCharacters: $SingleLinkAccessor<MangakaCharacter>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly episodeAppearances: MangaEpisode.ObjectSet;
+    readonly outgoingRelations: CharacterRelation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliedEpisodeCount'
+     *   display name: 'ArcActive'
      */
-    readonly appliedEpisodeCount: $PropType['integer'] | undefined;
+    readonly arcActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharacterName'
+     */
+    readonly characterName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharacterRole'
+     */
+    readonly characterRole: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DesignSpecPath'
+     */
+    readonly designSpecPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +108,27 @@ export namespace MangakaStyleProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastUpdated'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registryPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StyleCategory'
+     *   display name: 'ReferenceArtCount'
      */
-    readonly styleCategory: $PropType['string'] | undefined;
+    readonly referenceArtCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StyleName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly styleName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +144,35 @@ export namespace MangakaStyleProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MangakaStyleProfile, MangakaStyleProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<MangaCharacter, MangaCharacter.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaStyleProfile.Props = keyof MangakaStyleProfile.Props,
-  > = $Osdk.Instance<MangakaStyleProfile, OPTIONS, K>;
+    K extends keyof MangaCharacter.Props = keyof MangaCharacter.Props,
+  > = $Osdk.Instance<MangaCharacter, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaStyleProfile.Props = keyof MangakaStyleProfile.Props,
+    K extends keyof MangaCharacter.Props = keyof MangaCharacter.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MangakaStyleProfile extends $ObjectTypeDefinition {
+export interface MangaCharacter extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MangakaStyleProfile';
+  apiName: 'MangaCharacter';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MangakaStyleProfile.ObjectSet;
-    props: MangakaStyleProfile.Props;
-    linksType: MangakaStyleProfile.Links;
-    strictProps: MangakaStyleProfile.StrictProps;
+    objectSet: MangaCharacter.ObjectSet;
+    props: MangaCharacter.Props;
+    linksType: MangaCharacter.Links;
+    strictProps: MangaCharacter.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'MangakaStyleProfile';
-    description: 'A registered visual or narrative style profile used to govern rendering and consistency across episodes.';
-    displayName: 'Style Profile';
+    apiName: 'MangaCharacter';
+    description: 'A character entity within the ghosthacker manga series, with design specs, reference art, and narrative arc data.';
+    displayName: 'Manga Character';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +180,16 @@ export interface MangakaStyleProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedByCharacters: $ObjectMetadata.Link<MangakaCharacter, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      episodeAppearances: $ObjectMetadata.Link<MangaEpisode, true>;
+      outgoingRelations: $ObjectMetadata.Link<CharacterRelation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +198,39 @@ export interface MangakaStyleProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppliedEpisodeCount'
+       *   display name: 'ArcActive'
        */
-      appliedEpisodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      arcActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharacterName'
+       */
+      characterName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharacterRole'
+       */
+      characterRole: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DesignSpecPath'
+       */
+      designSpecPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +258,27 @@ export interface MangakaStyleProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastUpdated'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryPath'
+       *   display name: 'OntologyVerificationState'
        */
-      registryPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StyleCategory'
+       *   display name: 'ReferenceArtCount'
        */
-      styleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      referenceArtCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StyleName'
+       *   display name: 'RepositoryAnchorId'
        */
-      styleName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +292,7 @@ export interface MangakaStyleProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MangakaStyleProfile';
+    rid: 'ri.MangaCharacter';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +300,13 @@ export interface MangakaStyleProfile extends $ObjectTypeDefinition {
   };
 }
 
-export const MangakaStyleProfile = {
+export const MangaCharacter = {
   type: 'object',
-  apiName: 'MangakaStyleProfile',
+  apiName: 'MangaCharacter',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MangakaStyleProfile',
+    rid: 'ri.MangaCharacter',
   },
-} satisfies MangakaStyleProfile & { internalDoNotUseMetadata: { rid: string } } as MangakaStyleProfile;
+} satisfies MangaCharacter & { internalDoNotUseMetadata: { rid: string } } as MangaCharacter;

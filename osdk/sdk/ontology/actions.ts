@@ -1,5 +1,5 @@
-export { activateStyleProfile } from './actions/activateStyleProfile.js';
-export { approveTranslation } from './actions/approveTranslation.js';
-export { logRecipeExecution } from './actions/logRecipeExecution.js';
-export { promoteEpisodeDraft } from './actions/promoteEpisodeDraft.js';
-export { registerCharacterRef } from './actions/registerCharacterRef.js';
+export { approveTranslationEdition } from './actions/approveTranslationEdition.js';
+export { archiveStyleProfile } from './actions/archiveStyleProfile.js';
+export { finalizeShotlistVersion } from './actions/finalizeShotlistVersion.js';
+export { publishEpisode } from './actions/publishEpisode.js';
+export { registerMangaCharacter } from './actions/registerMangaCharacter.js';

@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.mangakadataontology" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiMangakaData" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Mangaka Data Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the GhostHacker manga production pipeline, covering characters, episodes, shotlists, multilingual translations, and style profiles managed via DataLad and git-annex." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the ghosthacker manga production pipeline covering characters, episodes, shotlists, multilingual translations, and style profiles managed via DataLad and git-annex." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "mangakaDataOntologyToRepositoryAnchor",
+    "fromObject": "MangaCharacter",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "mangakaDataOntologyToCanonicalParent",
+    "fromObject": "MangaCharacter",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 65 as const;
 export const SDK_PACKAGE_NAME = "@itonami/mangaka-data-ontology-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,32 +39,32 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MangakaCharacter": "entityId",
-  "MangakaEpisode": "entityId",
-  "MangakaShotlist": "entityId",
-  "MangakaStyleProfile": "entityId",
-  "MangakaTranslation": "entityId",
-  "MangakaRecipeLedger": "entityId"
+  "MangaCharacter": "entityId",
+  "MangaEpisode": "entityId",
+  "ShotlistEntry": "entityId",
+  "CharacterRelation": "entityId",
+  "StyleProfile": "entityId",
+  "TranslationEdition": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-character-ref": {
-    "objectType": "MangakaCharacter",
+  "register-manga-character": {
+    "objectType": "MangaCharacter",
     "primaryKey": "entityId"
   },
-  "promote-episode-draft": {
-    "objectType": "MangakaEpisode",
+  "publish-episode": {
+    "objectType": "MangaEpisode",
     "primaryKey": "entityId"
   },
-  "approve-translation": {
-    "objectType": "MangakaTranslation",
+  "finalize-shotlist-version": {
+    "objectType": "ShotlistEntry",
     "primaryKey": "entityId"
   },
-  "activate-style-profile": {
-    "objectType": "MangakaStyleProfile",
+  "archive-style-profile": {
+    "objectType": "StyleProfile",
     "primaryKey": "entityId"
   },
-  "log-recipe-execution": {
-    "objectType": "MangakaRecipeLedger",
+  "approve-translation-edition": {
+    "objectType": "TranslationEdition",
     "primaryKey": "entityId"
   }
 } as const;

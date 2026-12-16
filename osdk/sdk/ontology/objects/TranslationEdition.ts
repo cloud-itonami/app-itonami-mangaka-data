@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MangakaEpisode } from './MangakaEpisode.js';
+import type { MangaEpisode } from './MangaEpisode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,47 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MangakaRecipeLedger {
+export namespace TranslationEdition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'editionDate'
     | 'egressPermitted'
     | 'entityId'
-    | 'executionCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastExecuted'
-    | 'ledgerPath'
-    | 'recipeName'
-    | 'recipeType'
+    | 'languageCode'
+    | 'languageName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'translationStatus'
+    | 'translatorNotes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredEpisodes: MangakaEpisode.ObjectSet;
+    readonly parentEpisode: $SingleLinkAccessor<MangaEpisode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EditionDate'
+     */
+    readonly editionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +71,6 @@ export namespace MangakaRecipeLedger {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionCount'
-     */
-    readonly executionCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +83,39 @@ export namespace MangakaRecipeLedger {
     /**
      *   property status: active
      *
-     *   display name: 'LastExecuted'
+     *   display name: 'LanguageCode'
      */
-    readonly lastExecuted: $PropType['timestamp'] | undefined;
+    readonly languageCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerPath'
+     *   display name: 'LanguageName'
      */
-    readonly ledgerPath: $PropType['string'] | undefined;
+    readonly languageName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipeName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recipeName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipeType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recipeType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TranslationStatus'
+     */
+    readonly translationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TranslatorNotes'
+     */
+    readonly translatorNotes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +131,35 @@ export namespace MangakaRecipeLedger {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MangakaRecipeLedger, MangakaRecipeLedger.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<TranslationEdition, TranslationEdition.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaRecipeLedger.Props = keyof MangakaRecipeLedger.Props,
-  > = $Osdk.Instance<MangakaRecipeLedger, OPTIONS, K>;
+    K extends keyof TranslationEdition.Props = keyof TranslationEdition.Props,
+  > = $Osdk.Instance<TranslationEdition, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MangakaRecipeLedger.Props = keyof MangakaRecipeLedger.Props,
+    K extends keyof TranslationEdition.Props = keyof TranslationEdition.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MangakaRecipeLedger extends $ObjectTypeDefinition {
+export interface TranslationEdition extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MangakaRecipeLedger';
+  apiName: 'TranslationEdition';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MangakaRecipeLedger.ObjectSet;
-    props: MangakaRecipeLedger.Props;
-    linksType: MangakaRecipeLedger.Links;
-    strictProps: MangakaRecipeLedger.StrictProps;
+    objectSet: TranslationEdition.ObjectSet;
+    props: TranslationEdition.Props;
+    linksType: TranslationEdition.Links;
+    strictProps: TranslationEdition.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'MangakaRecipeLedger';
-    description: 'An append-only ledger of production recipes and generation steps used in the manga pipeline.';
-    displayName: 'Recipe Ledger';
+    apiName: 'TranslationEdition';
+    description: 'A localized edition of manga content, tracking language versions and their translation status.';
+    displayName: 'Translation Edition';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +167,13 @@ export interface MangakaRecipeLedger extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredEpisodes: $ObjectMetadata.Link<MangakaEpisode, true>;
+      parentEpisode: $ObjectMetadata.Link<MangaEpisode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface MangakaRecipeLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EditionDate'
+       */
+      editionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +212,6 @@ export interface MangakaRecipeLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionCount'
-       */
-      executionCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +224,39 @@ export interface MangakaRecipeLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastExecuted'
+       *   display name: 'LanguageCode'
        */
-      lastExecuted: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      languageCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerPath'
+       *   display name: 'LanguageName'
        */
-      ledgerPath: $PropertyDef<'string', 'nullable', 'single'>;
+      languageName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipeName'
+       *   display name: 'OntologyVerificationState'
        */
-      recipeName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipeType'
+       *   display name: 'RepositoryAnchorId'
        */
-      recipeType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TranslationStatus'
+       */
+      translationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TranslatorNotes'
+       */
+      translatorNotes: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +270,7 @@ export interface MangakaRecipeLedger extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MangakaRecipeLedger';
+    rid: 'ri.TranslationEdition';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +278,13 @@ export interface MangakaRecipeLedger extends $ObjectTypeDefinition {
   };
 }
 
-export const MangakaRecipeLedger = {
+export const TranslationEdition = {
   type: 'object',
-  apiName: 'MangakaRecipeLedger',
+  apiName: 'TranslationEdition',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MangakaRecipeLedger',
+    rid: 'ri.TranslationEdition',
   },
-} satisfies MangakaRecipeLedger & { internalDoNotUseMetadata: { rid: string } } as MangakaRecipeLedger;
+} satisfies TranslationEdition & { internalDoNotUseMetadata: { rid: string } } as TranslationEdition;

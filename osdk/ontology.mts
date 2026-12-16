@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-mangaka-data under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objMangakaCharacter = defineObject({
-  apiName: "MangakaCharacter",
+export const objMangaCharacter = defineObject({
+  apiName: "MangaCharacter",
   displayName: "Manga Character",
   pluralDisplayName: "Manga Characters",
-  description: "A character entity within the GhostHacker series, with design specs, reference art, and narrative arc data.",
+  description: "A character entity within the ghosthacker manga series, with design specs, reference art, and narrative arc data.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,23 +137,26 @@ export const objMangakaCharacter = defineObject({
     characterName: str(),
     characterRole: str(),
     designSpecPath: str(),
-    arcSummary: str(),
-    hasReferenceArt: bool(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    referenceArtCount: int(),
+    arcActive: bool(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMangakaEpisode = defineObject({
-  apiName: "MangakaEpisode",
+export const objMangaEpisode = defineObject({
+  apiName: "MangaEpisode",
   displayName: "Manga Episode",
   pluralDisplayName: "Manga Episodes",
-  description: "A single episode of the GhostHacker series, containing script, shotlist, and multilingual edition metadata.",
+  description: "A single episode of the ghosthacker manga series, containing script, shotlist, and multilingual edition metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -118,152 +165,143 @@ export const objMangakaEpisode = defineObject({
     episodeNumber: int(),
     episodeTitle: str(),
     scriptPath: str(),
-    shotlistPath: str(),
-    shotlistV2Path: str(),
-    isDraft: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    shotlistCount: int(),
+    isPublished: bool(),
+    publicationDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMangakaShotlist = defineObject({
-  apiName: "MangakaShotlist",
-  displayName: "Shotlist",
-  pluralDisplayName: "Shotlists",
-  description: "A shotlist document for an episode, available in multiple language versions and formats (JSON or EDN).",
+export const objShotlistEntry = defineObject({
+  apiName: "ShotlistEntry",
+  displayName: "Shotlist Entry",
+  pluralDisplayName: "Shotlist Entrys",
+  description: "An individual panel or shot specification within an episode shotlist, supporting multiple language versions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    shotNumber: int(),
+    shotDescription: str(),
     languageCode: str(),
+    shotlistVersion: int(),
     formatType: str(),
-    versionTag: str(),
-    filePath: str(),
-    panelCount: int(),
-    isAnnexed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isFinalized: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMangakaStyleProfile = defineObject({
-  apiName: "MangakaStyleProfile",
+export const objCharacterRelation = defineObject({
+  apiName: "CharacterRelation",
+  displayName: "Character Relation",
+  pluralDisplayName: "Character Relations",
+  description: "A directed relationship between two manga characters, capturing narrative dynamics and interaction patterns.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    relationType: str(),
+    relationStrength: dbl(),
+    relationDescription: str(),
+    isRecurring: bool(),
+    lastModified: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objStyleProfile = defineObject({
+  apiName: "StyleProfile",
   displayName: "Style Profile",
   pluralDisplayName: "Style Profiles",
-  description: "A registered visual or narrative style profile used to govern rendering and consistency across episodes.",
+  description: "A registered art style profile used for genre classification and visual consistency validation across episodes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     styleName: str(),
-    styleCategory: str(),
-    registryPath: str(),
-    isActive: bool(),
-    appliedEpisodeCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    genreTag: str(),
+    paletteComplexity: int(),
+    lineWeightRange: dbl(),
+    isArchived: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMangakaTranslation = defineObject({
-  apiName: "MangakaTranslation",
+export const objTranslationEdition = defineObject({
+  apiName: "TranslationEdition",
   displayName: "Translation Edition",
   pluralDisplayName: "Translation Editions",
-  description: "A localized translation edition of an episode, tracked as a language-specific variant.",
+  description: "A localized edition of manga content, tracking language versions and their translation status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    targetLanguage: str(),
-    translationPath: str(),
-    translatorName: str(),
-    isMachineTranslated: bool(),
-    reviewStatus: str(),
-    lastReviewed: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    languageCode: str(),
+    languageName: str(),
+    translationStatus: str(),
+    translatorNotes: str(),
+    editionDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMangakaRecipeLedger = defineObject({
-  apiName: "MangakaRecipeLedger",
-  displayName: "Recipe Ledger",
-  pluralDisplayName: "Recipe Ledgers",
-  description: "An append-only ledger of production recipes and generation steps used in the manga pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    recipeName: str(),
-    recipeType: str(),
-    ledgerPath: str(),
-    executionCount: int(),
-    lastExecuted: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkEpisodeContainsCharacter = defineLink({
-  apiName: "episodeContainsCharacter",
+export const linkEpisodeContainsShotlist = defineLink({
+  apiName: "episodeContainsShotlist",
   one: {
-    object: objMangakaEpisode,
+    object: objMangaEpisode,
     metadata: {
-      apiName: "featuredCharacters",
-      displayName: "featuredCharacters",
-      pluralDisplayName: "featuredCharacters",
+      apiName: "shotlistEntries",
+      displayName: "shotlistEntries",
+      pluralDisplayName: "shotlistEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMangakaCharacter,
-    metadata: {
-      apiName: "appearsInEpisodes",
-      displayName: "appearsInEpisodes",
-      pluralDisplayName: "appearsInEpisodes",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkEpisodeHasShotlist = defineLink({
-  apiName: "episodeHasShotlist",
-  one: {
-    object: objMangakaEpisode,
-    metadata: {
-      apiName: "shotlists",
-      displayName: "shotlists",
-      pluralDisplayName: "shotlists",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMangakaShotlist,
+    object: objShotlistEntry,
     metadata: {
       apiName: "parentEpisode",
       displayName: "parentEpisode",
@@ -274,80 +312,149 @@ export const linkEpisodeHasShotlist = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkShotlistHasTranslation = defineLink({
-  apiName: "shotlistHasTranslation",
+export const linkCharacterAppearsInEpisode = defineLink({
+  apiName: "characterAppearsInEpisode",
   one: {
-    object: objMangakaShotlist,
+    object: objMangaCharacter,
     metadata: {
-      apiName: "translations",
-      displayName: "translations",
-      pluralDisplayName: "translations",
+      apiName: "episodeAppearances",
+      displayName: "episodeAppearances",
+      pluralDisplayName: "episodeAppearances",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMangakaTranslation,
+    object: objMangaEpisode,
     metadata: {
-      apiName: "sourceShotlist",
-      displayName: "sourceShotlist",
-      pluralDisplayName: "sourceShotlist",
+      apiName: "character",
+      displayName: "character",
+      pluralDisplayName: "character",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCharacterUsesStyle = defineLink({
-  apiName: "characterUsesStyle",
+export const linkCharacterRelatesToCharacter = defineLink({
+  apiName: "characterRelatesToCharacter",
   one: {
-    object: objMangakaCharacter,
+    object: objMangaCharacter,
     metadata: {
-      apiName: "appliedStyles",
-      displayName: "appliedStyles",
-      pluralDisplayName: "appliedStyles",
+      apiName: "outgoingRelations",
+      displayName: "outgoingRelations",
+      pluralDisplayName: "outgoingRelations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMangakaStyleProfile,
+    object: objCharacterRelation,
     metadata: {
-      apiName: "usedByCharacters",
-      displayName: "usedByCharacters",
-      pluralDisplayName: "usedByCharacters",
+      apiName: "sourceCharacter",
+      displayName: "sourceCharacter",
+      pluralDisplayName: "sourceCharacter",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRecipeLedgerCoversEpisode = defineLink({
-  apiName: "recipeLedgerCoversEpisode",
+export const linkEpisodeUsesStyleProfile = defineLink({
+  apiName: "episodeUsesStyleProfile",
   one: {
-    object: objMangakaRecipeLedger,
+    object: objMangaEpisode,
     metadata: {
-      apiName: "coveredEpisodes",
-      displayName: "coveredEpisodes",
-      pluralDisplayName: "coveredEpisodes",
+      apiName: "styleProfiles",
+      displayName: "styleProfiles",
+      pluralDisplayName: "styleProfiles",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMangakaEpisode,
+    object: objStyleProfile,
     metadata: {
-      apiName: "sourceRecipes",
-      displayName: "sourceRecipes",
-      pluralDisplayName: "sourceRecipes",
+      apiName: "parentEpisode",
+      displayName: "parentEpisode",
+      pluralDisplayName: "parentEpisode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionRegisterCharacterRef = defineCreateObjectAction({
-  objectType: objMangakaCharacter,
-  apiName: "register-character-ref",
-  displayName: "Register Character Reference",
-  description: "Attach a new reference artwork file to an existing character record and mark it as annexed if binary.",
+export const linkEpisodeHasTranslation = defineLink({
+  apiName: "episodeHasTranslation",
+  one: {
+    object: objMangaEpisode,
+    metadata: {
+      apiName: "translationEditions",
+      displayName: "translationEditions",
+      pluralDisplayName: "translationEditions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTranslationEdition,
+    metadata: {
+      apiName: "parentEpisode",
+      displayName: "parentEpisode",
+      pluralDisplayName: "parentEpisode",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "mangakaDataOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "mangakaDataOntologyGovernedRecords",
+      displayName: "mangakaDataOntologyGovernedRecords",
+      pluralDisplayName: "mangakaDataOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMangaCharacter,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "mangakaDataOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "mangakaDataOntologyDomainItems",
+      displayName: "mangakaDataOntologyDomainItems",
+      pluralDisplayName: "mangakaDataOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMangaCharacter,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterMangaCharacter = defineCreateObjectAction({
+  objectType: objMangaCharacter,
+  apiName: "register-manga-character",
+  displayName: "Register Manga Character",
+  description: "Create a new manga character record with design spec linkage and initial reference art count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -362,11 +469,11 @@ export const actionRegisterCharacterRef = defineCreateObjectAction({
   },
 });
 
-export const actionPromoteEpisodeDraft = defineCreateObjectAction({
-  objectType: objMangakaEpisode,
-  apiName: "promote-episode-draft",
-  displayName: "Promote Episode Draft",
-  description: "Transition an episode from draft status to finalized, triggering shotlist validation checks.",
+export const actionPublishEpisode = defineCreateObjectAction({
+  objectType: objMangaEpisode,
+  apiName: "publish-episode",
+  displayName: "Publish Episode",
+  description: "Mark an episode as published and set the publication date, triggering downstream translation edition review.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -381,17 +488,17 @@ export const actionPromoteEpisodeDraft = defineCreateObjectAction({
   },
 });
 
-export const actionApproveTranslation = defineCreateObjectAction({
-  objectType: objMangakaTranslation,
-  apiName: "approve-translation",
-  displayName: "Approve Translation",
-  description: "Mark a translation edition as human-reviewed and approved for publication.",
+export const actionFinalizeShotlistVersion = defineCreateObjectAction({
+  objectType: objShotlistEntry,
+  apiName: "finalize-shotlist-version",
+  displayName: "Finalize Shotlist Version",
+  description: "Mark a shotlist entry version as finalized, locking it from further edits in the current production cycle.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    targetLanguage: reqStr(),
-    translationPath: reqStr(),
-    translatorName: reqStr(),
+    shotNumber: reqInt(),
+    shotDescription: reqStr(),
+    languageCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,17 +507,17 @@ export const actionApproveTranslation = defineCreateObjectAction({
   },
 });
 
-export const actionActivateStyleProfile = defineCreateObjectAction({
-  objectType: objMangakaStyleProfile,
-  apiName: "activate-style-profile",
-  displayName: "Activate Style Profile",
-  description: "Set a style profile as active for new episode production, deactivating the previous active profile.",
+export const actionArchiveStyleProfile = defineCreateObjectAction({
+  objectType: objStyleProfile,
+  apiName: "archive-style-profile",
+  displayName: "Archive Style Profile",
+  description: "Set a style profile to archived status, preventing its use in new episode production while preserving historical references.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     styleName: reqStr(),
-    styleCategory: reqStr(),
-    registryPath: reqStr(),
+    genreTag: reqStr(),
+    paletteComplexity: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,17 +526,17 @@ export const actionActivateStyleProfile = defineCreateObjectAction({
   },
 });
 
-export const actionLogRecipeExecution = defineCreateObjectAction({
-  objectType: objMangakaRecipeLedger,
-  apiName: "log-recipe-execution",
-  displayName: "Log Recipe Execution",
-  description: "Append a new execution record to the recipe ledger with timestamp and target episode reference.",
+export const actionApproveTranslationEdition = defineCreateObjectAction({
+  objectType: objTranslationEdition,
+  apiName: "approve-translation-edition",
+  displayName: "Approve Translation Edition",
+  description: "Advance a translation edition from review status to approved, enabling publication in the target language.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    recipeName: reqStr(),
-    recipeType: reqStr(),
-    ledgerPath: reqStr(),
+    languageCode: reqStr(),
+    languageName: reqStr(),
+    translationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

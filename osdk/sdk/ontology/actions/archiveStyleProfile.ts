@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace promoteEpisodeDraft {
+export namespace archiveStyleProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,20 +35,14 @@ export namespace promoteEpisodeDraft {
       nullable: false;
       type: 'string';
     };
-    episodeNumber: {
-      displayName: 'EpisodeNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    episodeTitle: {
-      displayName: 'EpisodeTitle';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    genreTag: {
+      displayName: 'GenreTag';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,28 +53,40 @@ export namespace promoteEpisodeDraft {
       nullable: false;
       type: 'string';
     };
-    isDraft: {
-      displayName: 'IsDraft';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    scriptPath: {
-      displayName: 'ScriptPath';
+    lineWeightRange: {
+      displayName: 'LineWeightRange';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    paletteComplexity: {
+      displayName: 'PaletteComplexity';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    shotlistPath: {
-      displayName: 'ShotlistPath';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    shotlistV2Path: {
-      displayName: 'ShotlistV2Path';
+    styleName: {
+      displayName: 'StyleName';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace promoteEpisodeDraft {
   };
 
   /**
-   * Transition an episode from draft status to finalized, triggering shotlist validation checks.
+   * Set a style profile to archived status, preventing its use in new episode production while preserving historical references.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly episodeNumber: ActionParam.PrimitiveType<'integer'>;
-
-    readonly episodeTitle: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly genreTag: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDraft?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly scriptPath: ActionParam.PrimitiveType<'string'>;
+    readonly lineWeightRange?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly shotlistPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shotlistV2Path?: ActionParam.PrimitiveType<'string'> | null;
+    readonly paletteComplexity: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly styleName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace promoteEpisodeDraft {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transition an episode from draft status to finalized, triggering shotlist validation checks.
+     * Set a style profile to archived status, preventing its use in new episode production while preserving historical references.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: promoteEpisodeDraft.Params,
+      args: archiveStyleProfile.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<promoteEpisodeDraft.Params>,
+      args: ReadonlyArray<archiveStyleProfile.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Transition an episode from draft status to finalized, triggering shotlist validation checks.
+ * Set a style profile to archived status, preventing its use in new episode production while preserving historical references.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} episodeNumber
- * @param {ActionParam.PrimitiveType<"string">} episodeTitle
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} genreTag
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDraft]
- * @param {ActionParam.PrimitiveType<"string">} scriptPath
- * @param {ActionParam.PrimitiveType<"string">} [shotlistPath]
- * @param {ActionParam.PrimitiveType<"string">} [shotlistV2Path]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"double">} [lineWeightRange]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} paletteComplexity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} styleName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface promoteEpisodeDraft extends ActionDefinition<promoteEpisodeDraft.Signatures> {
+export interface archiveStyleProfile extends ActionDefinition<archiveStyleProfile.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'promoteEpisodeDraft';
-    description: 'Transition an episode from draft status to finalized, triggering shotlist validation checks.';
-    displayName: 'Promote Episode Draft';
+    apiName: 'archiveStyleProfile';
+    description: 'Set a style profile to archived status, preventing its use in new episode production while preserving historical references.';
+    displayName: 'Archive Style Profile';
     modifiedEntities: {
-      MangakaEpisode: {
+      StyleProfile: {
         created: true;
         modified: false;
       };
     };
-    parameters: promoteEpisodeDraft.ParamsDefinition;
-    rid: 'ri.action.promote-episode-draft';
+    parameters: archiveStyleProfile.ParamsDefinition;
+    rid: 'ri.action.archive-style-profile';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'promote-episode-draft';
+    unsanitizedApiName: 'archive-style-profile';
 
-    signatures: promoteEpisodeDraft.Signatures;
+    signatures: archiveStyleProfile.Signatures;
   };
-  apiName: 'promoteEpisodeDraft';
+  apiName: 'archiveStyleProfile';
   type: 'action';
-  unsanitizedApiName: 'promote-episode-draft';
+  unsanitizedApiName: 'archive-style-profile';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const promoteEpisodeDraft: promoteEpisodeDraft = {
-  apiName: 'promoteEpisodeDraft',
+export const archiveStyleProfile: archiveStyleProfile = {
+  apiName: 'archiveStyleProfile',
   type: 'action',
-  unsanitizedApiName: 'promote-episode-draft',
+  unsanitizedApiName: 'archive-style-profile',
   osdkMetadata: $osdkMetadata,
 };
